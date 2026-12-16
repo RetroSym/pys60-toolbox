@@ -47,7 +47,7 @@ Python's own). It logs to `E:\<app>_log.txt` or `C:\Data\<app>_log.txt` (`rscfix
 the app name from its own file name, so one source serves every app.
 
 Writing into `\resource` is reserved on a stock phone, so this works only on an **unlocked phone (RomPatcher+ Open4All)**:
-see the [unlock guide](https://github.com/manojanasuri16/symbian-unlock-guide). The EXE itself is built with
+see the [unlock guide](https://github.com/RetroSym/symbian-unlock-guide). The EXE itself is built with
 `CAPABILITY NONE` and relies on that patch.
 
 ### Use it in your app
