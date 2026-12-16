@@ -13,9 +13,9 @@ Nokia S60 3rd Edition phones (developed on the Nokia N79):
    PyS60 2.0 has no `json` module), `py25/adts.py` (AAC in fragmented MP4 to a plain ADTS `.aac`,
    streaming, plus HLS packed-audio helpers) and `tools/check_py25.py`.
 
-All of it comes out of [RetroTele](https://github.com/manojanasuri16/RetroTele),
-[RetroSend](https://github.com/manojanasuri16/RetroSend) and
-[RetroTorch](https://github.com/manojanasuri16/RetroTorch) (the memory-card fix was found in RetroTorch).
+All of it comes out of [RetroTele](https://github.com/RetroSym/RetroTele),
+[RetroSend](https://github.com/RetroSym/RetroSend) and
+[RetroTorch](https://github.com/RetroSym/RetroTorch) (the memory-card fix was found in RetroTorch).
 
 ## Status
 
@@ -54,7 +54,7 @@ see the [unlock guide](https://github.com/manojanasuri16/symbian-unlock-guide). 
 
 1. Copy `rscfix/` and `build_rscfix.sh`. In `rscfix/group/myapp_rscfix.mmp` rename `TARGET` to `<yourapp>_rscfix.exe` and set a
    **unique UID** (the template uses `0xE0000001`; a duplicate UID/SID anywhere on the phone makes the install fail with just "Unable to install").
-2. Build with the toolchain from [symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain):
+2. Build with the toolchain from [symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain):
    `SYMBIAN_SDK=/path/to/sdk sh build_rscfix.sh` -> `out/myapp_rscfix.exe`.
 3. Lay out your package's extras: `extras/sys/bin/<yourapp>_rscfix.exe` and
    `extras/resource/<yourapp>/appuifwmodule.rsc` (the file from `rscfix/`).
@@ -96,12 +96,12 @@ in this setup): a pass is not proof, a failure is a real problem. See [docs/PYTH
 - [docs/PYTHON-2.2-NOTES.md](docs/PYTHON-2.2-NOTES.md): integer rules, library gaps.
 - [docs/PYS60-NOTES.md](docs/PYS60-NOTES.md): UI and socket patterns that worked on the N79 (avoiding blank screens, never
   closing sockets, int coordinates, logging, exit handling). RetroSend's longer
-  [PYS60-NOTES.md](https://github.com/manojanasuri16/RetroSend/blob/main/docs/PYS60-NOTES.md) has the socket internals.
+  [PYS60-NOTES.md](https://github.com/RetroSym/RetroSend/blob/main/docs/PYS60-NOTES.md) has the socket internals.
 - `examples/safedraw.py`: the `SafeDraw` wrapper that makes every `graphics.Image` coordinate a plain int.
 
 ## 4. Python for S60 2.0 helpers (`py25/`)
 
-From [RetroYTM](https://github.com/manojanasuri16/RetroYTM). Pure Python, no native code; they run
+From [RetroYTM](https://github.com/RetroSym/RetroYTM). Pure Python, no native code; they run
 on Python 2.5 (PyS60 2.0), 2.7 and 3.
 
 - **`rjson.py`**: `loads(text_or_utf8_bytes)` and `dumps(obj)` (ASCII output with `\u` escapes).
@@ -153,4 +153,4 @@ MIT, see [LICENSE](LICENSE). `appuifwmodule.rsc` is Python for S60's, Apache 2.0
 
 ## Part of the RetroArchive ecosystem
 
-Extracted from [RetroTele](https://github.com/manojanasuri16/RetroTele), [RetroYTM](https://github.com/manojanasuri16/RetroYTM), [RetroTorch](https://github.com/manojanasuri16/RetroTorch), [RetroSend](https://github.com/manojanasuri16/RetroSend). All apps, guides and open-source repos are listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)); the build toolchain is [symbian-s60v3-toolchain](https://github.com/manojanasuri16/symbian-s60v3-toolchain).
+Extracted from [RetroTele](https://github.com/RetroSym/RetroTele), [RetroYTM](https://github.com/RetroSym/RetroYTM), [RetroTorch](https://github.com/RetroSym/RetroTorch), [RetroSend](https://github.com/RetroSym/RetroSend). All apps, guides and open-source repos are listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)); the build toolchain is [symbian-s60v3-toolchain](https://github.com/RetroSym/symbian-s60v3-toolchain).
