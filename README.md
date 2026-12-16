@@ -147,6 +147,10 @@ py25/rjson.py, adts.py, tests/                  PyS60 2.0 helpers and their test
 docs/
 ```
 
+## Credit
+
+If you build on this, a link back to this repository is appreciated.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). `appuifwmodule.rsc` is Python for S60's, Apache 2.0: see [THIRD-PARTY.md](THIRD-PARTY.md).
