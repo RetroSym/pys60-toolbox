@@ -12,6 +12,8 @@ Nokia S60 3rd Edition phones (developed on the Nokia N79):
 4. **For Python for S60 2.0** (Python 2.5, e.g. the Nokia 808): `py25/rjson.py` (JSON, since
    PyS60 2.0 has no `json` module), `py25/adts.py` (AAC in fragmented MP4 to a plain ADTS `.aac`,
    streaming, plus HLS packed-audio helpers) and `tools/check_py25.py`.
+5. **`softkey`: "Back" on the right softkey.** Python for S60 1.4.5 always writes "Exit" there, also where the key
+   only goes back. A small native module changes the text.
 
 All of it comes out of [RetroTele](https://github.com/RetroSym/RetroTele),
 [RetroSend](https://github.com/RetroSym/RetroSend) and
@@ -25,6 +27,8 @@ All of it comes out of [RetroTele](https://github.com/RetroSym/RetroTele),
 | rscfix rebuilt from this repo layout | yes, 2026-11-23, compiles and links (`myapp_rscfix.exe`, 2,433 bytes); not re-installed on a phone from this layout |
 | rscfix on a **stock (not unlocked) phone** | does **not** work: writing into `\resource` needs the unlock; use the manual fix below |
 | `check_py22.py`, `check_ints.py` | used in the three apps' test runs; run here on the example files (OK) |
+| `softkey` on the phone | yes, as the same function inside RetroTele 0.32.1 on a Nokia N79: Back and Exit, also after menus, popups and the text editor |
+| `softkey` built from this repo layout | compiles and links with the S60 3rd Edition FP1 and FP2 SDKs, 2026-12-27; not loaded on a phone from this layout |
 | Other S60 3rd Edition devices | untested (the mechanism is not N79 specific: it is how PyS60 1.4.5 loads `appuifw`) |
 
 ## 1. rscfix: PyS60 apps from the memory card
@@ -136,13 +140,36 @@ Tests: `python3 py25/tests/test_py25.py` (8 tests, also on Python 2.7; the AAC f
 synthetic sine tone made with ffmpeg). Status: PC tests pass; the same files run on a real Nokia 808
 inside RetroYTM 0.2.0 (song playback confirmed by the owner). Only AAC-LC tested; HE-AAC untested.
 
+## 5. softkey: "Back" instead of "Exit"
+
+`appuifw.app.exit_key_handler` decides what the right softkey does, but Python for S60 1.4.5 has no way to change its
+text (there is no `exit_key_text`). `softkey/softkey.cpp` looks up the app's own softkeys and replaces only the text. The
+command behind the key stays the same, so your handler is called as before.
+
+```python
+from right_key import right_key         # examples/right_key.py
+right_key(self.go_back)                 # shows "Back"
+right_key(self.quit, u"Exit")           # shows "Exit"
+```
+
+Call it on every screen change: the text stays until you set another one. Without the module the helper still sets the
+handler, and the key says Exit.
+
+1. Rename `myapp_softkey` to `<yourapp>_softkey` everywhere in `softkey/` (file names too), `build_softkey.sh` and
+   `examples/right_key.py`. Two apps cannot both install a file with the same name in `\sys\bin`.
+2. In the `.mmp`, set a **unique second UID** (the template uses `0xE0000003`) and list at least the capabilities of your app.
+3. Build: `SYMBIAN_SDK=/path/to/sdk sh build_softkey.sh` -> `out/myapp_softkey.pyd`. The SDK needs the PyS60 1.4.5 plugin.
+4. Put the `.pyd` in your package as `extras/sys/bin/<yourapp>_softkey.pyd`.
+
 ## Layout
 
 ```
 rscfix/rscfix.cpp, appuifwmodule.rsc, group/   the on-install copier and its Symbian build files
 build_rscfix.sh                                 builds it with GnuPoc
+softkey/softkey.cpp, group/, eabi/              the right softkey text and its Symbian build files
+build_softkey.sh                                builds it with GnuPoc
 tools/                                          check_py22.py, check_ints.py, check_py25.py, py2sis_rscfix.py, ensymble-openssl.patch
-examples/safedraw.py
+examples/safedraw.py, right_key.py
 py25/rjson.py, adts.py, tests/                  PyS60 2.0 helpers and their tests
 docs/
 ```

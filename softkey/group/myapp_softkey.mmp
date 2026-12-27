@@ -1,0 +1,20 @@
+// myapp_softkey.pyd: the text of the right softkey, see ..\softkey.cpp. Rename it for your app
+// (two apps cannot both install a file with the same name in \sys\bin) and give it its OWN
+// unique second UID. It runs inside your app: CAPABILITY must include every capability the
+// app has, or the phone refuses to load it.
+TARGET        myapp_softkey.pyd
+TARGETTYPE    dll
+UID           0x1000008d 0xE0000003
+CAPABILITY    NetworkServices LocalServices ReadUserData WriteUserData UserEnvironment
+VENDORID      0
+
+NOSTRICTDEF
+
+SYSTEMINCLUDE \epoc32\include
+SYSTEMINCLUDE \epoc32\include\libc
+SYSTEMINCLUDE \epoc32\include\python
+
+SOURCEPATH    ..
+SOURCE        softkey.cpp
+
+LIBRARY       python222.lib euser.lib cone.lib eikcore.lib eikcoctl.lib
